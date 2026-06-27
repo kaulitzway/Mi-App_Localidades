@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mi App - CRUD de Beneficiarios
 
-## Getting Started
+Aplicación web desarrollada con Next.js y MySQL para la gestión de datos de beneficiarios, construida como proyecto de clase en el programa Tecnólogo en Análisis y Desarrollo de Software del SENA.
 
-First, run the development server:
+## Tecnologías utilizadas
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Next.js (App Router)
+- React
+- MySQL
+- Railway (base de datos en la nube)
+- Bootstrap 5
+- mysql2
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Funcionalidades
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- CRUD completo de Localidades
+- Consulta de Universidades, Núcleo Básico del Conocimiento y Grupo Étnico
+- Actualización de Zonas y Sectores
+- Registro de Convocatorias y Modalidades de Corte
+- Eliminación de registros de Discapacidad y Saber 11
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estructura del proyecto
 
-## Learn More
+mi-app/
+├── app/
+│   ├── api/              # Controladores (rutas API)
+│   ├── localidades/      # Vista CRUD localidades
+│   ├── universidades/    # Vista consulta
+│   ├── nucleo-basico/    # Vista consulta
+│   ├── grupo-etnico/     # Vista consulta
+│   ├── zona/             # Vista actualización
+│   ├── sector/           # Vista actualización
+│   ├── convocatorias/    # Vista inserción
+│   ├── modalidad-corte/  # Vista inserción
+│   ├── discapacidad/     # Vista eliminación
+│   └── saber-11/         # Vista eliminación
+├── db/
+│   └── connection.js     # Conexión a Railway
+├── models/
+│   └── localidadModel.js # Modelo de datos
+└── .env.local            # Variables de entorno
 
-To learn more about Next.js, take a look at the following resources:
+## Instalación
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Clona el repositorio:
+   git clone https://github.com/tu-usuario/mi-app.git
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Instala las dependencias:
+   npm install
 
-## Deploy on Vercel
+3. Crea el archivo .env.local en la raíz y agrega tu URL de Railway:
+   DATABASE_URL="mysql://usuario:contraseña@host:puerto/railway"
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. Corre el servidor de desarrollo:
+   npm run dev
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+5. Abre el navegador en http://localhost:3000
+
+## Autor
+
+Santiago — Aprendiz SENA, Tecnólogo en Análisis y Desarrollo de Software

@@ -1,66 +1,46 @@
-import Image from "next/image";
+import Link from "next/link";
 import styles from "./page.module.css";
+
+const secciones = [
+  { title: "Localidades", description: "Administra los registros principales del sistema.", href: "/localidades" },
+  { title: "Universidades", description: "Consulta instituciones y datos académicos.", href: "/universidades" },
+  { title: "Zonas", description: "Organiza la información territorial por áreas.", href: "/zona" },
+  { title: "Convocatorias", description: "Revisa los procesos disponibles en un solo lugar.", href: "/convocatorias" },
+];
 
 export default function Home() {
   return (
     <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
+      <section className={styles.hero}>
+        <div className={styles.heroContent}>
+          <span className={styles.eyebrow}>Panel de administración</span>
+          <h1>Una interfaz más fresca para tus catálogos.</h1>
           <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+            Este proyecto conserva la misma funcionalidad, pero ahora se ve con un estilo moderno,
+            limpio y sencillo para facilitar su uso diario.
           </p>
+          <div className={styles.ctas}>
+            <Link className={styles.primary} href="/localidades">
+              Explorar catálogos
+            </Link>
+            <Link className={styles.secondary} href="/universidades">
+              Ver universidades
+            </Link>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className={styles.panel}>
+          <h2>Secciones destacadas</h2>
+          <div className={styles.grid}>
+            {secciones.map((item) => (
+              <Link key={item.href} className={styles.card} href={item.href}>
+                <strong>{item.title}</strong>
+                <p>{item.description}</p>
+              </Link>
+            ))}
+          </div>
         </div>
-      </main>
+      </section>
     </div>
   );
 }

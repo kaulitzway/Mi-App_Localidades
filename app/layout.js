@@ -12,8 +12,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Mi App Localidades",
-  description: "CRUD de Localidades",
+  title: "Catálogos Territoriales",
+  description: "Panel visual y sencillo de gestión de localidades y catálogos",
 };
 
 export default function RootLayout({ children }) {
@@ -26,9 +26,15 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+        <nav className="navbar navbar-expand-lg">
           <div className="container">
-            <a className="navbar-brand" href="/">Mi App</a>
+            <a className="navbar-brand" href="/">
+              <span className="brand-mark">C</span>
+              <span>
+                <strong>Catálogos</strong>
+                <small>Territoriales</small>
+              </span>
+            </a>
             <div className="collapse navbar-collapse">
               <ul className="navbar-nav ms-auto">
                 <li className="nav-item">
@@ -65,9 +71,7 @@ export default function RootLayout({ children }) {
             </div>
           </div>
         </nav>
-        <main>
-          {children}
-        </main>
+        <main>{children}</main>
       </body>
     </html>
   );
