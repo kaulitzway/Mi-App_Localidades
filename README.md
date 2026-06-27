@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Mi App - CRUD de Beneficiarios
 
 Aplicación web desarrollada con Next.js y MySQL para la gestión de datos de beneficiarios, construida como proyecto de clase en el programa Tecnólogo en Análisis y Desarrollo de Software del SENA.
@@ -59,3 +60,6 @@ mi-app/
 ## Autor
 
 Santiago — Aprendiz SENA, Tecnólogo en Análisis y Desarrollo de Software
+=======
+# Mi-App_Localidades
+>>>>>>> 9bb72f280cda31cca86db17af7072a6675d7d3fe
